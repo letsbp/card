@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leitura Interativa</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#5f0f99,#8a2be2,#2f004d,#7b00ff);
+background-size:400% 400%;
+animation:fundo 10s infinite alternate;
+overflow:hidden;
+}
+
+@keyframes fundo{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.container{
+width:90%;
+max-width:900px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 0 40px rgba(0,0,0,.3);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#ffd700;
+color:#222;
+transition:.3s;
+margin:10px;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px gold;
+}
+
+.cartas{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.carta{
+width:170px;
+height:260px;
+background:white;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+color:#222;
+font-weight:bold;
+cursor:pointer;
+transform-style:preserve-3d;
+transition:1s;
+position:relative;
+}
+
+.carta.virada{
+transform:rotateY(180deg);
+}
+
+.frente,
+.verso{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:15px;
+backface-visibility:hidden;
+}
+
+.frente{
+background:linear-gradient(135deg,#6a00ff,#c000ff);
+color:white;
+}
+
+.verso{
+transform:rotateY(180deg);
+background:white;
+padding:15px;
+text-align:center;
+font-size:18px;
+}
+
+#mensagem{
+margin-top:25px;
+font-size:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔮 Leitura Interativa</h1>
+
+<p>Clique no botão para embaralhar.</p>
+
+<button onclick="embaralhar()">
+Embaralhar Cartas
+</button>
+
+<div class="cartas">
+
+<div class="carta" onclick="virar(this)">
+<div class="frente">?</div>
+<div class="verso"></div>
+</div>
+
+<div class="carta" onclick="virar(this)">
+<div class="frente">?</div>
+<div class="verso"></div>
+</div>
+
+<div class="carta" onclick="virar(this)">
+<div class="frente">?</div>
+<div class="verso"></div>
+</div>
+
+</div>
+
+<div id="mensagem"></div>
+
+</div>
+
+<script>
+
+const cartas=[
+"O Louco",
+"A Imperatriz",
+"O Sol",
+"A Lua",
+"A Estrela",
+"A Justiça",
+"A Força",
+"O Mago",
+"O Julgamento",
+"O Mundo",
+"A Torre",
+"O Enforcado",
+"A Roda da Fortuna",
+"O Eremita",
+"O Diabo",
+"A Temperança",
+"O Carro",
+"O Imperador",
+"Os Enamorados",
+"A Sacerdotisa"
+];
+
+function embaralhar(){
+
+let usadas=[];
+
+document.querySelectorAll(".verso").forEach(v=>{
+
+let sorteio;
+
+do{
+sorteio=Math.floor(Math.random()*cartas.length);
+}while(usadas.includes(sorteio));
+
+usadas.push(sorteio);
+
+v.innerHTML=cartas[sorteio];
+
+});
+
+document.querySelectorAll(".carta").forEach(c=>{
+c.classList.remove("virada");
+});
+
+document.getElementById("mensagem").innerHTML=
+"Clique nas cartas para revelá-las.";
+
+}
+
+function virar(carta){
+
+carta.classList.toggle("virada");
+
+let abertas=document.querySelectorAll(".virada").length;
+
+if(abertas==3){
+
+document.getElementById("mensagem").innerHTML=
+"✨ Todas as cartas foram reveladas.";
+
+}
+
+}
+
+embaralhar();
+
+</script>
+
+</body>
+</html>
+<button onclick="window.open('https://letsbp.github.io/Let-tarot/','_blank')">
+🌙 Abrir Site Completo
+</button>
